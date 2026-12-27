@@ -198,7 +198,12 @@ void setup() {
   message.count = wakeCount;
   message.batteryMv = readBatteryMv();
 
-  if (message.batteryMv != 0 && message.batteryMv < BATTERY_LOW_MV) sleepFor(60);
+  // Skipped after a reset: with no battery fitted, on USB, this reading can be meaningless.
+  const bool startedByHand = afterReset && esp_reset_reason() != ESP_RST_BROWNOUT;
+  if (!startedByHand && message.batteryMv != 0 && message.batteryMv < BATTERY_LOW_MV) {
+    Serial.printf("Battery low (%u mV): sleeping for an hour\n", message.batteryMv);
+    sleepFor(60);
+  }
 
   float celsius = 0;
   message.sensorOk = readBoiler(celsius) ? 1 : 0;
