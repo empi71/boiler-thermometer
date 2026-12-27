@@ -51,3 +51,15 @@ Unplug the battery from the HW-736 before connecting USB to the XIAO: both board
 Never cut or strip the battery's own wires. If the HW-736 has one battery socket, use a ready-made Y-lead.
 
 For Google Home later: never let an old or missing reading turn a heater on. Keep the boiler's own thermostat and safety cutout.
+
+## Enclosure
+
+3D-printable parts are in `enclosure/`:
+
+| File | Part |
+|---|---|
+| `home-case-body.stl` | home unit: case body |
+| `home-case-front.stl` | home unit: front, with the screen window |
+| `roof-hood.stl` | roof unit: hood |
+
+The pictures show the assembled design: the home unit [from the front](enclosure/home-one-piece-front.png) and [open](enclosure/home-one-piece-open.png), and the roof unit [from the front](enclosure/roof-one-piece-front.png) and [from the back](enclosure/roof-one-piece-back.png).
