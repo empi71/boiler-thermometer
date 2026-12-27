@@ -33,6 +33,19 @@ class Display {
     screen_.sendBuffer();
   }
 
+  // Up to four lines of ordinary text.
+  void lines(const char *a, const char *b, const char *c, const char *d) {
+    if (!found_) return;
+    screen_.clearBuffer();
+    screen_.setFont(u8g2_font_7x13_tf);
+    int y = 13;
+    for (const char *text : {a, b, c, d}) {
+      screen_.drawStr(0, y, text);
+      y += 16;
+    }
+    screen_.sendBuffer();
+  }
+
  private:
   U8G2_SSD1306_128X64_NONAME_F_HW_I2C screen_{U8G2_R0, U8X8_PIN_NONE};
   bool found_ = false;

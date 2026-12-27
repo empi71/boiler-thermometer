@@ -1,15 +1,22 @@
-# Boiler thermometer
+# HotYet
+
+A solar-powered boiler thermometer: is the water hot yet?
 
 1. In VS Code, install the **PlatformIO IDE** extension and open this folder.
 2. Breadboard test first: run `bench > Upload and Monitor`. It should print the temperature every 2 seconds.
-3. In `include/config.h`, set your Wi-Fi name and password.
-4. Plug in the home unit and run `home > Upload`, then `Monitor`. Copy the `HOME_MAC` line it prints into `config.h`.
-5. Plug in the roof unit and run `roof > Upload`. **Attach its antenna first.**
-6. Open `http://boiler.local` on your phone or computer.
+3. Upload `home` to the home unit. **Attach its antenna first.**
+4. On your phone, join the **HotYet** Wi-Fi with the password on the unit's screen. The setup page should open by itself; if not, open `http://192.168.4.1`.
+5. Pick your Wi-Fi, type its password, choose how often to measure, and save.
+6. Upload `roof` to the roof unit, antenna attached. The two units pair by themselves.
+7. Back on your home Wi-Fi, open `http://hotyet.local`.
 
-`MEASURE_EVERY_MINUTES` in `config.h` sets the interval. Re-flash both units after changing it.
+Nothing personal is in this code. Wi-Fi details stay in the home unit's own memory, unencrypted, so erase it before giving it away (`pio run -e home -t erase`).
 
-The roof unit sleeps, so its USB port disappears between readings. It stays awake for 15 s after a reset.
+- **Change the interval or pair another roof unit:** `http://hotyet.local/settings`
+- **Change Wi-Fi:** the same page, or hold Boot on the home unit for 5 seconds
+- **No screen connected?** The setup password is also printed in the serial monitor.
+
+The roof unit sleeps, so its USB port disappears between readings. It stays awake for at least 15 s after a reset.
 If an upload still fails, hold **B**, tap **R**, release **B**, and upload again.
 
 Both units use 2.4 GHz only. The 5 GHz radio is switched off in the code.
